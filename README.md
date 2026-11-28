@@ -6,6 +6,28 @@
 
 Whale Studio is an early research project for a local-first desktop workspace. The idea is to bring ChatGPT, DeepSeek Harness (DSH), and Codex into the same project, where they can chat, create art, and hand off tasks while keeping their own conversations.
 
+## Quick verification
+
+Whale Studio is an early research and discussion project. The desktop workspace remains a concept. This script verifies the local DSH bridge used in earlier experiments. Connecting an existing ChatGPT chat to native image generation in regular ChatGPT or ChatGPT Plus, then returning the images automatically, remains an open research question. See the [roadmap](ROADMAP.md).
+
+With Python 3.10 or newer, run DSH with the [DSH MCP Bridge](https://github.com/google-q-dot/dsh-mcp-bridge) host plugin enabled and at least one visible session. From this repository, run the [verification script](scripts/verify_bridge.py):
+
+```bash
+python scripts/verify_bridge.py
+```
+
+The default checks are read-only. They check bridge health, perform the MCP handshake, list tools, and count visible sessions. They send no session message and use no model tokens. A successful run ends with `RESULT: OK`.
+
+To test one real round trip, replace `SESSION_ID` with a session you control:
+
+```bash
+python scripts/verify_bridge.py --send --session SESSION_ID
+```
+
+This queues a real message in that session, can wake it, uses model tokens, and leaves the message in its history. The script checks for the same random marker in the assistant's reply and in the session history. If the check times out or needs input, inspect the DSH desktop before retrying because the message may already be queued. Use non-sensitive text if you override the message with `--text`.
+
+The [MIT license](LICENSE) covers Whale Studio's own materials. Third-party projects and materials retain their original licenses.
+
 ## UI Concept
 
 ![Whale Studio workspace concept showing projects and individual chats, a group conversation, and a queue for approvals and project assets](assets/ui-concept-en.svg)

@@ -6,6 +6,28 @@
 
 Whale Studio 是一个处于早期研究阶段的本地优先桌面工作台构想。它希望把 ChatGPT、DeepSeek Harness（DSH）和 Codex 带进同一个项目，让它们在各自的会话里聊天、协作、绘图和交接任务。
 
+## 快速验证
+
+Whale Studio 仍处于早期研究与讨论阶段，桌面工作台仍是概念设计。这个脚本验证早期实验所用的本地 DSH 桥接链路。接续普通 ChatGPT 或 ChatGPT Plus 的现有对话、调用原生生图并自动回传图片，仍是未解决的研究问题。详见[路线图](ROADMAP.md)。
+
+需要 Python 3.10 或更新版本。启动 DSH，启用 [DSH MCP Bridge](https://github.com/google-q-dot/dsh-mcp-bridge) 宿主插件，并确保至少有一个可见会话。进入本仓库目录，运行[验证脚本](scripts/verify_bridge.py)：
+
+```bash
+python scripts/verify_bridge.py
+```
+
+默认执行只读检查，包括检查桥接服务、完成 MCP 握手、列出工具和统计可见会话。这个流程不会向会话发消息，也不消耗模型 token。验证成功时，最后一行会显示 `RESULT: OK`。
+
+如需验证一次真实往返，把 `SESSION_ID` 换成你自己控制的会话 ID：
+
+```bash
+python scripts/verify_bridge.py --send --session SESSION_ID
+```
+
+这会向目标会话排入一条真实消息，可能唤醒会话，会消耗模型 token，并留下会话记录。脚本会检查助手回复和历史记录里是否出现同一个随机标记。如果超时或需要人工输入，请先到 DSH 桌面端核对再重试，因为消息可能已经入队。如果使用 `--text` 自定义消息，请使用不含敏感信息的文本。
+
+[MIT 许可证](LICENSE)覆盖 Whale Studio 自有内容。第三方项目及材料沿用各自的原有授权。
+
 ## 概念界面
 
 ![Whale Studio 概念工作台，左侧为项目和独立会话，中间为漫画群聊，右侧为待审批任务和项目素材](assets/ui-concept.svg)
