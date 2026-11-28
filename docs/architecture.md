@@ -32,3 +32,17 @@ The earlier experiments used the DSH MCP Bridge to explore cross-client messagin
 项目数据默认保留在本地。交给某个助手的内容仍遵循该客户端的处理方式。拟议权限设计区分查看状态、向会话发送消息以及执行任务。
 
 Project data stays local by default. Content handed to an assistant follows that client's data handling. The proposed permission model distinguishes reading status, sending a session message, and running a task.
+
+## 互通方案 1.1 实测链路 / Tested Plan 1.1 relay
+
+Codex Desktop 通过第一方会话工具投递和回读既有 ChatGPT 聊天，通过 DSH MCP Bridge 与既有 DSH 会话交换内容。原生图片由用户从 ChatGPT 保存并授权交接，Codex 再通过 `images[]` 投递。现有流程由 Codex 调度，并占用 Codex 额度。
+
+Codex Desktop posts to and reads an existing ChatGPT conversation with first-party conversation tools. It exchanges messages with an existing DSH session through the DSH MCP Bridge. The user saves the native image and authorizes access before Codex sends it using `images[]`. Codex coordinates the relay and uses model quota.
+
+## Whale Studio Core 研究方向 / Whale Studio Core research
+
+未来的本地 Core 负责路由、监听、队列、附件和状态。通过受支持的接口接入既有 ChatGPT 会话仍是前提。实验 006 在传输层中止，详情见实测报告。
+
+A proposed local Core would handle routing, events, queues, attachments, and state. It still needs a supported connection to existing ChatGPT conversations. Experiment 006 stopped at the transport layer.
+
+[方案与流程图 / Plan and diagrams](interoperability-plan-1-1.md) · [实测记录 / Reported results](test-results.md)

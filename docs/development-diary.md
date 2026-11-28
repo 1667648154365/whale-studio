@@ -17,3 +17,13 @@ The plan was to make a chibi comic. Somewhere along the way came the idea of ask
 The first experiments explored cross-client messaging and reported successful wake-up and multi-turn exchanges between Codex and DSH. Whale Summoner grew out of that work as a private local plugin that provided read-only connection and session information in the Codex host. Then came the idea for Whale Studio, a shared workspace where assistants could work together across conversations, files, and tasks.
 
 As for the mysterious developer who submits the first pull request, that part is still a running joke.
+
+## 2026-11-28 · 第一次三方文字闭环 / First three-way text round trip
+
+DSH 提问、ChatGPT 作答，Codex 将文字来回送到原有会话。整个消息闭环无需人工传话。随后，用户在 ChatGPT 保存小鲸鱼图片并授权交接，DSH 对图像提出修改意见，Codex 将审稿反馈送回 ChatGPT。
+
+DSH asked a question, ChatGPT answered, and Codex relayed the text between the existing conversations without manual message forwarding. The user then saved the whale image in ChatGPT and authorized the handoff. DSH reviewed the image, and Codex relayed the feedback to ChatGPT.
+
+实验验证了文字中转和半自动审图。团队接下来要比较多轮协作中的实际操作负担、额度消耗和恢复成本。[互通方案 1.1](interoperability-plan-1-1.md)
+
+The experiments demonstrated text relay and semi-automated visual review. The next research step is to compare hands-on effort, quota usage, and recovery cost over multiple rounds. [Interoperability Plan 1.1](interoperability-plan-1-1.md)
