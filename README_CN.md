@@ -54,11 +54,23 @@ python scripts/verify_bridge.py --send --session SESSION_ID
 
 ## 技术验证与路线图
 
-前期实验报告记录了 **Codex 与 DSH 的会话唤醒和多轮交流**。桌面工作台仍处于概念阶段。[实测报告](docs/test-results.md) 记录了观察结果与待验证事项。
+**互通方案 1.1 · 2026 年 11 月 28 日**
 
-1. **先做双端闭环。** 复现 DSH ↔ Codex 的会话唤醒、消息回传和状态显示，验证去重、暂停与人工审批。
-2. **再做项目工作区。** 加入独立聊天、群聊、项目资料与共享记忆。
-3. **探索 ChatGPT 接入与绘图。** 核实原会话接续、授权范围、原生绘图与 API 两条路线，以及不同 Work 环境的工具可用性。
+| 通过 | 部分通过 | 阻塞 | 未执行 |
+| :---: | :---: | :---: | :---: |
+| **3** | **2** | **2** | **1** |
+
+| 已实测的中转链路 | 拟议的 Whale Studio Core |
+| :---: | :---: |
+| ![ChatGPT 和 DSH 通过 Codex Desktop 交换文字，Codex 还可把用户提供的图片作为附件发给 DSH](assets/interoperability-1-1.svg) | ![拟议的 Whale Studio Core 负责本地消息路由、调度和附件处理，虚线标示待研究的 ChatGPT 接口](assets/whale-studio-core.svg) |
+
+*GitHub 以静态图片展示原聊天中的图。原聊天里的交互控件仅能在聊天中使用。*
+
+- **文字闭环通过。** DSH → Codex → 既有 ChatGPT 会话 → Codex → DSH 全程 3 分 25 秒，调用 MCP 19 次，投递 3 次、重发 0 次、人工消息中转 0 次。
+- **图片回传半自动通过。** 用户手动保存 ChatGPT 原生图片，提供文件位置并授权读取。Codex 用 `images[]` 把图片发给 DSH，并将审稿反馈发回 ChatGPT。原生图片自动获取仍待研究。
+- **中转占用 Codex 额度。** 转发、等待和反复回读会消耗 Codex 模型额度。用户观察到用量不少，本轮未计量。独立程序接续既有 ChatGPT 会话的受支持入口仍待验证。
+
+[互通方案 1.1](docs/interoperability-plan-1-1.md) · [实测报告](docs/test-results.md) · [路线图](ROADMAP.md)
 
 ## 参考项目
 
@@ -75,7 +87,7 @@ python scripts/verify_bridge.py --send --session SESSION_ID
 
 ## 天马星空的幻想与社区讨论
 
-如果大肥鱼能把绘图需求和参考图交给现有 ChatGPT 聊天，指导多轮修改，再把每轮图片取回来，会是什么样子？原聊天和记忆接续、Plus 原生生图与自动回传，至今都没有经过验证的受支持路线。独立计费的 Image API 是备选研究方向。详见[天马星空的幻想](docs/blue-sky-ideas.md)。
+如果大肥鱼能把绘图需求和参考图交给现有 ChatGPT 聊天，指导多轮修改，再把每轮图片取回来，会是什么样子？方案 1.1 已验证在既有会话里投递消息、触发原生生图，并经人工保存交接图片。参考图输入、独立访问原会话记忆和自动回传仍待研究。独立计费的 Image API 是备选研究方向。详见[天马星空的幻想](docs/blue-sky-ideas.md)。
 
 欢迎用 Issue 分享可复现的发现，用 Discussion 交流设计构想、开放问题和官方支持的接入线索。请注明测试环境和验证到了哪一步。
 

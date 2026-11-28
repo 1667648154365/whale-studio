@@ -54,11 +54,23 @@ The workspace routes tasks through a message bus and scheduler. With authorizati
 
 ## Research Status and Roadmap
 
-Earlier trials reported **session wake-up and multi-turn messaging between Codex and DSH**. The desktop workspace remains a concept. The [test report](docs/test-results.md) describes what was observed and which checks are still open.
+**Interoperability Plan 1.1 · November 28, 2026**
 
-1. **Validate the DSH–Codex workflow.** Reproduce wake-up, replies, and session status. Test message deduplication, pausing, and human approval.
-2. **Build the project workspace.** Add individual chats, group conversations, project references, and shared memory.
-3. **Explore ChatGPT and image integration.** Check access to existing conversations, authorization scope, native and API image workflows, and tool availability across Work environments.
+| Passed | Partial | Blocked | Not run |
+| :---: | :---: | :---: | :---: |
+| **3** | **2** | **2** | **1** |
+
+| Tested relay | Proposed Whale Studio Core |
+| :---: | :---: |
+| ![ChatGPT and DSH exchange text through Codex Desktop. Codex also sends user-supplied image attachments to DSH.](assets/interoperability-1-1.svg) | ![Proposed local Whale Studio Core for routing, scheduling, and attachment handling. The dashed ChatGPT connection remains a research question.](assets/whale-studio-core.svg) |
+
+*The original Chinese diagrams are static on GitHub. Chat controls and interactions are only available in the original chat.*
+
+- **Text relay passed.** DSH → Codex → existing ChatGPT chat → Codex → DSH took 3 minutes 25 seconds, with 19 MCP calls, three deliveries, zero resends, and zero manual message relays.
+- **Image relay passed with a manual step.** The user saved the native ChatGPT image and gave Codex permission and the file location. Codex sent it to DSH using `images[]` and relayed the visual review back to ChatGPT. Automatic retrieval remains open.
+- **The relay uses Codex quota.** Forwarding, waiting, and repeated reads use Codex model capacity. The user reported noticeable usage, and quota consumption was unmeasured. A supported standalone relay for existing ChatGPT conversations remains open.
+
+[Interoperability Plan 1.1](docs/interoperability-plan-1-1.md) · [Experiment results](docs/test-results.md) · [Roadmap](ROADMAP.md)
 
 ## References
 
@@ -75,7 +87,7 @@ These projects and documents are design research. The table lists what Whale Stu
 
 ## Blue-sky ideas and community discussion
 
-What if DSH could send an illustration brief and reference images to an existing ChatGPT chat, guide several rounds of revisions, and receive each image back? We have yet to verify a supported path for existing chats and memory, native Plus image generation, or automated image return. The separately billed Image API is a research alternative. See [Blue-sky ideas](docs/blue-sky-ideas.md).
+What if DSH could send an illustration brief and reference images to an existing ChatGPT chat, guide several rounds of revisions, and receive each image back? Plan 1.1 demonstrated messaging and native image generation in an existing chat, plus an image handoff with a manual save. Reference-image input, independent access to chat memory, and automatic image return remain open. The separately billed Image API is a research alternative. See [Blue-sky ideas](docs/blue-sky-ideas.md).
 
 Use Issues for reproducible findings and Discussions for open questions, design ideas, or pointers to officially supported routes. Include what you tested and how far it worked.
 
